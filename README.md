@@ -33,8 +33,3 @@ make verilator   # build and run with Verilator, fails unless TB_TRAFFIC PASS
 make questa      # build and run with Questa in batch mode
 make questa-gui  # Questa GUI with waveforms
 ```
-
-## Git workflow
-
-- Keep `main` working. Use a branch per topic and merge with a pull request.
-- Changes to `packet_pkg.sv` or `docs/interface.md` need a review from both owners.
