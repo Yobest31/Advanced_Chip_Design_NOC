@@ -1,9 +1,11 @@
 // -----------------------------------------------------------------------------
 // packet_pkg.sv  --  packet/flit definitions for the 2x2 mesh NoC
 //
-// OWNER: packet definition (flit format, head layout, opcodes, helpers)
-// This package is the CONTRACT between the packet side and the node side.
-// Do not change field layouts without agreeing with both owners
+// OWNER: packet definition (flit format, head layout, opcodes, helpers).
+// The port ids and route_xy at the bottom are used by the routers/mesh and
+// are agreed with the router owner.
+// This package is the CONTRACT between the tiles (NI, traffic) and the
+// routers/mesh. Do not change field layouts without agreeing with both owners
 // (see docs/interface.md).
 // -----------------------------------------------------------------------------
 package packet_pkg;
@@ -15,11 +17,11 @@ package packet_pkg;
   //   node_id = y * MESH_X + x
   //
   //        x=0            x=1
-  //   y=0  (0,0) id0 ---- (1,0) id1       NORTH
-  //           |              |              ^
+  //   y=0  (0,0) id0 ---- (1,0) id1      NORTH
+  //           |              |             ^
   //   y=1  (0,1) id2 ---- (1,1) id3   WEST < > EAST
-  //                                         v
-  //                                       SOUTH
+  //                                        v
+  //                                      SOUTH
   // ---------------------------------------------------------------------------
   localparam int MESH_X    = 2;
   localparam int MESH_Y    = 2;
@@ -64,7 +66,7 @@ package packet_pkg;
   //   [23:20] src_x   [19:16] src_y   <- for replies / statistics
   //   [15: 8] pkt_id                  <- per-source sequence number
   //   [ 7: 4] len     number of flits that FOLLOW the head (0 = single flit)
-  //   [ 3: 0] opcode  node-side defined (routers ignore it)
+  //   [ 3: 0] opcode  tile-defined (routers ignore it)
   // ---------------------------------------------------------------------------
   typedef struct packed {
     logic [COORD_W-1:0] dst_x;
@@ -76,7 +78,7 @@ package packet_pkg;
     logic [3:0]         opcode;
   } head_t;
 
-  // Suggested opcodes for the node side (routers do not look at these)
+  // Suggested opcodes (routers do not look at these)
   localparam logic [3:0] OP_RAW       = 4'h0;
   localparam logic [3:0] OP_WRITE_REQ = 4'h1;
   localparam logic [3:0] OP_READ_REQ  = 4'h2;
