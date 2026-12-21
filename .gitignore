@@ -1,0 +1,6 @@
+work/
+transcript
+*.wlf
+modelsim.ini
+build/
+obj_dir/
