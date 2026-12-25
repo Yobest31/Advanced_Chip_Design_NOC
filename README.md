@@ -25,8 +25,6 @@ rtl/router/router_pkg.sv      virtual-channel assignment (private to routers and
 rtl/router/router.sv          5-port router with virtual channels
 tb/router/tb_router.sv        one router with all five ports driven (self-checking)
 docs/router.md                router links, microarchitecture and test
-docs/adr/                     design decisions
-GLOSSARY.md                   project vocabulary
 docs/interface.md             contract between the two halves
 ```
 

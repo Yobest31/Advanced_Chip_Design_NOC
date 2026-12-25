@@ -12,7 +12,7 @@ package router_pkg;
   // packet keeps its VC on every hop and packets of one source/destination
   // pair can never overtake each other. Numbering is column-major on purpose:
   // the usual row-major node id would put all destinations of a 2-wide column
-  // on the same VC (see docs/adr/0002).
+  // on the same VC.
   function automatic int vc_of_dst(
       input logic [COORD_W-1:0] dst_x, input logic [COORD_W-1:0] dst_y,
       input int ny, input int num_vc);

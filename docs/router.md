@@ -22,11 +22,11 @@ Link ports are arrays indexed by port ID (`P_NORTH` = 1 to `P_WEST` = 4).
 | `valid` | sender to receiver | a flit is transferred in this cycle |
 | `ready[NUM_VC]` | receiver to sender | `ready[v]`: the buffer of VC `v` has space. Comes from registers only |
 
-The sender raises `valid` only for a VC whose `ready` is high, so an offered flit is always accepted in the same cycle. Flits of different VCs may alternate on a link; flits of one VC are never mixed between packets. See [ADR 1](adr/0001-per-vc-ready-on-links.md).
+The sender raises `valid` only for a VC whose `ready` is high, so an offered flit is always accepted in the same cycle. Flits of different VCs may alternate on a link; flits of one VC are never mixed between packets.
 
 ## Virtual-channel assignment
 
-`vc = (dst_x * NY + dst_y) % NUM_VC`. A packet keeps its VC for the whole path. See [ADR 2](adr/0002-vc-from-destination.md).
+`vc = (dst_x * NY + dst_y) % NUM_VC`. A packet keeps its VC for the whole path.
 
 In the 2x2 mesh with two VCs this is simply `dst_y`. Both VCs are used at the LOCAL input and on the EAST and WEST links. All packets on a NORTH or SOUTH link are going to the same router, so those links only ever use one VC.
 
