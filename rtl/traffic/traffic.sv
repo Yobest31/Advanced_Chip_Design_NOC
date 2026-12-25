@@ -140,6 +140,11 @@ module traffic_sink
   wire [7:0] src_id = 8'(rx_src_y * MESH_X + rx_src_x);
   wire       fire   = rx_valid && rx_ready;
 
+  // pkt_id counts all packets of a source, whatever their destination, so this
+  // sink normally sees gaps. Only a repeat or a step back (modulo 256) is an
+  // error here; lost packets show up when sent and received totals are compared.
+  wire [7:0] id_step = 8'(rx_pkt_id - last_id[src_id % NUM_NODES]);
+
   logic err_now;
   always_comb begin
     err_now = 1'b0;
@@ -148,7 +153,7 @@ module traffic_sink
         if (!rx_first)                                           err_now = 1'b1;
         if (rx_dst_x != COORD_W'(MY_X) || rx_dst_y != COORD_W'(MY_Y)) err_now = 1'b1;
         if (src_id >= 8'(NUM_NODES))                             err_now = 1'b1;
-        else if (seen[src_id] && rx_pkt_id != 8'(last_id[src_id] + 8'd1)) err_now = 1'b1;
+        else if (seen[src_id] && (id_step == 8'd0 || id_step[7])) err_now = 1'b1;
         if (rx_last != (rx_len == 4'd0))                         err_now = 1'b1;
       end else begin
         if (rx_first)                                            err_now = 1'b1;

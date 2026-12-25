@@ -20,10 +20,17 @@ rtl/ni/network_interface.sv   packetizer/depacketizer between a tile and the rou
 rtl/traffic/traffic_pkg.sv    payload and random-number helpers
 rtl/traffic/traffic.sv        traffic_gen, traffic_sink, traffic_tile
 tb/traffic/tb_traffic.sv      one tile looped back on itself (self-checking)
+rtl/common/                   FIFO and round-robin arbiter
+rtl/router/router_pkg.sv      virtual-channel assignment (private to routers and mesh)
+rtl/router/router.sv          5-port router with virtual channels
+tb/router/tb_router.sv        one router with all five ports driven (self-checking)
+docs/router.md                router links, microarchitecture and test
+docs/adr/                     design decisions
+GLOSSARY.md                   project vocabulary
 docs/interface.md             contract between the two halves
 ```
 
-## Running the tile test
+## Running the tests
 
 Needs Questa or Verilator 5.x (with `--timing`).
 
@@ -31,5 +38,8 @@ Needs Questa or Verilator 5.x (with `--timing`).
 make lint        # Verilator lint
 make verilator   # build and run with Verilator, fails unless TB_TRAFFIC PASS
 make questa      # build and run with Questa in batch mode
+make lint-router       # Verilator lint of the router
+make verilator-router  # router test with Verilator
+make questa-router  # router test with Questa in batch mode
 make questa-gui  # Questa GUI with waveforms
 ```

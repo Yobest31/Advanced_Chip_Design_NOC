@@ -4,3 +4,12 @@ transcript
 modelsim.ini
 build/
 obj_dir/
+obj_dir_router/
+questa.log
+questa_router.log
+verilator.log
+verilator_router.log
+*.vcd
+*.fst
+wlft*
+*.vstf
